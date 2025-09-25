@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Modifica Libro</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="header">
+	<nav>
+      	<h1>📚 SiwBooks - Area admin</h1>
+      	<a href="/">Home</a>
+  		<a href="/authors">Autori</a>
+     </nav>
+     
+     
+    <div th:if="${userDetails}" class="user-info">
+		  <span th:text="${userDetails.username}"></span>
+		  <a href="/logout">Logout</a>
+	</div>
+	  
+	 <div th:unless="${userDetails}" class="user-info-login">
+		  <a href="/login">Login</a>
+	 </div>
+  
+</header>
+
+
+<section class="book-detail-wrapper">
+
+  <div class="book-detail-card">
+    <div class="book-detail-text">
+      
+      <h2 th:text="${book.title}">Titolo Libro</h2>
+      <p class="book-year">Anno: <span th:text="${book.year}">2025</span></p>
+
+      <div class="book-authors">
+        <label>Autori attuali:</label>
+        <ul>
+          <li th:each="author : ${book.authors}">
+            <span th:text="${author.name + ' ' + author.surname}">Nome Autore</span>
+            <form th:action="@{/admin/editBook/{id}/removeAuthor(id=${book.id})}" method="post" style="display:inline;">
+              <input type="hidden" name="authorId" th:value="${author.id}" />
+              <button type="submit" class="details-btn">Rimuovi</button>
+            </form>
+          </li>
+        </ul>
+      
+      </div>
+
+      <div class="book-authors" style="margin-top: 1.5rem;">
+        <label>Aggiungi nuovo autore:</label>
+        <form th:action="@{/admin/editBook/{id}/addAuthor(id=${book.id})}" method="post">
+			
+          <select name="authorId">
+			  <option disabled selected value="">-- Seleziona un autore --</option>
+			  <option th:each="a : ${authors}" th:value="${a.id}" th:text="${a.name + ' ' + a.surname}"></option>
+          </select>
+          
+          <button type="submit" class="btn-primary" style="margin-left: 1rem;">Aggiungi</button>
+          
+        </form>
+      </div>
+    </div>
+
+   
+   <div class="book-detail-images" th:if="${book.imageFileNames != null && !book.imageFileNames.isEmpty()}">
+		
+		<!-- Freccia sinistra -->
+  		<button class="carousel-arrow left" onclick="scrollCarousel(-1)">&#10094;</button>
+  
+  		<!-- Immagini scrollabili -->
+  		<div class="carousel-track" id="carouselTrack">
+    		<img th:each="img : ${book.imageFileNames}" th:src="@{'/uploads/' + ${img}}" alt="Copertina libro">
+  		</div>
+
+  		<!-- Freccia destra -->
+  		<button class="carousel-arrow right" onclick="scrollCarousel(1)">&#10095;</button>
+
+    	</div>
+   
+  </div>
+  
+  
+  
+  
+  
+
+  <div class="book-detail-back">
+    <a class="btn-primary" href="/admin/editBooks">⬅ Torna alla lista</a>
+  </div>
+
+</section>
+
+<footer>
+  <small>© 2025 SiwBooks</small>
+</footer>
+
+
+<script>
+  function scrollCarousel(direction) {
+    const track = document.getElementById("carouselTrack");
+    const scrollAmount = track.offsetWidth ; // scrolla ~90% della larghezza visibile
+    track.scrollBy({
+      left: direction * scrollAmount,
+      behavior: 'smooth'
+    });
+  }
+</script>
+
+</body>
+</html>

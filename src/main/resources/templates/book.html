@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="'Dettagli - ' + ${book.title}">Dettagli Libro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="con-sfondo">
+
+<!-- HEADER -->
+ <header>
+   <nav>
+		<h1>📚 SiwBooks</h1>
+		<div class="nav-buttons">
+			<a href="/">Home</a>
+			<a href="/books">Libri</a>
+      		<a href="/authors">Autori</a>
+		</div>
+   </nav>
+      
+   	<div th:if="${userDetails}" class="user-info">
+		<span th:text="${userDetails.username}"></span>
+	 	<a href="/logout">Logout</a>
+	</div>
+	
+	<div th:unless="${userDetails}" class="user-info-login">
+		  <a href="/login">Login</a>
+	</div>
+ </header>
+<!-- DETTAGLI LIBRO -->
+<section class="book-detail-wrapper">
+  <div class="book-detail-card">
+
+    <!-- SINISTRA: Testo -->
+    <div class="book-detail-text">
+      <h2 th:text="${book.title}">Titolo del Libro</h2>
+      <p class="book-year" th:text="'Anno di pubblicazione: ' + ${book.year}">2024</p>
+
+      <div class="book-authors">
+        <label>Autori:</label>
+        <p>
+          <span th:each="a, stat : ${book.authors}">
+            <a th:href="@{/author/{id}(id=${a.id})}" th:text="${a.name + ' ' + a.surname}"></a>
+            <span th:if="${!stat.last}">, </span>
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <!-- DESTRA: Immagini -->
+    <div class="book-detail-images" th:if="${book.imageFileNames != null && !book.imageFileNames.isEmpty()}">
+		
+		<!-- Freccia sinistra -->
+  		<button class="carousel-arrow left" onclick="scrollCarousel(-1)">&#10094;</button>
+  
+  		<!-- Immagini scrollabili -->
+  		<div class="carousel-track" id="carouselTrack">
+    		<img th:each="img : ${book.imageFileNames}" th:src="@{'/uploads/' + ${img}}" alt="Copertina libro">
+  		</div>
+
+  		<!-- Freccia destra -->
+  		<button class="carousel-arrow right" onclick="scrollCarousel(1)">&#10095;</button>
+
+    	</div>
+
+  </div>
+
+  <div class="book-detail-back">
+    <a href="/books" class="btn-primary">← Torna ai libri</a>
+  </div>
+</section>
+
+<section class="section-review">
+	
+	<h3 class="title">Recensioni</h3>
+	
+	<!-- lista recensioni-->
+	
+	<div class="review-container" th:if="${reviews!=null && !reviews.isEmpty()}">
+		<div class="review-item" th:each="review : ${reviews}">
+      		<h4 class="review-heading" th:text="${review.title}">Titolo</h4>
+      		<p class="review-rating">Voto: <span th:text="${review.vote}">5</span>/5</p>
+      		<p class="review-content" th:text="${review.text}">Contenuto della recensione</p>
+      		<p class="review-user">Recensito da: <span th:text="${review.user.name}">utente</span></p>
+    	</div>
+	</div>
+	
+	<!-- Nessuna recensione -->
+  	<p class="no-reviews" th:if="${reviews.isEmpty()}"> fai login per scrivere una recensione.</p>
+
+  	<!-- Messaggio se già recensito -->
+  	<p class="already-reviewed" th:if="${alreadyReviewed}">Hai già recensito questo libro.</p>
+
+	<!-- Form inserimento recensione -->
+  	<div class="form-section" th:if="${review != null}">
+    	<h4>Scrivi la tua recensione</h4>
+    	
+    	<form class="form-container" th:action="@{'/book/' + ${book.id} + '/addReview'}" th:object="${review}" method="post">
+
+      		<div class="form-group">
+        		<label for="title">Titolo</label>
+        		<input type="text" id="title" th:field="*{title}" required />
+      		</div>
+
+      		<div class="form-group">
+        		<label for="vote">Voto (1-5)</label>
+        		<input type="number" id="rating" min="1" max="5" th:field="*{vote}" required />
+        		<span th:if="${#fields.hasErrors('vote')}" th:errors="*{vote}">
+      		</div>
+
+      		<div class="form-group">
+        		<label for="text">Contenuto</label>
+        		<textarea rows="4" th:field="*{text}" required></textarea>
+      		</div>
+
+      		<button type="submit" class="btn-primary">Invia Recensione</button>
+    	</form>
+  </div>
+	
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <small>© 2025 SiwBooks — Progetto Universitario di Sistemi Informativi Web</small>
+</footer>
+
+<script>
+  function scrollCarousel(direction) {
+    const track = document.getElementById("carouselTrack");
+    const scrollAmount = track.offsetWidth ; // scrolla ~90% della larghezza visibile
+    track.scrollBy({
+      left: direction * scrollAmount,
+      behavior: 'smooth'
+    });
+  }
+</script>
+
+</body>
+</html>

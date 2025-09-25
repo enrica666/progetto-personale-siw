@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>SiwBooks - Autori</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    
+    <nav>
+		<h1>📚 SiwBooks - Area admin</h1>
+		<div class="nav-buttons">
+			<a href="/">Home</a>
+			<a href="/books">Libri</a>
+      		<a href="/authors">Autori</a>
+      		<a href="/admin/editBooks">Modifica libri</a>
+      		
+		</div>
+      	
+      
+    </nav>
+      
+      <div th:if="${userDetails}" class="user-info">
+		  <span th:text="${userDetails.username}"></span>
+		  <a href="/logout">Logout</a>
+	  </div>
+	  <div th:unless="${userDetails}" class="user-info-login">
+		  <a href="/login">Login</a>
+	  </div>
+	
+  </header>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Modifica Autori</h2>
+  <p>Seleziona un autore da modificare</p>
+</section>
+
+
+<section class="books-section">
+
+  <!-- LIBRI -->
+  <div class="books-grid" th:if="${authors!=null}">
+  	
+  	<div class="book-card" th:each="a : ${authors}">
+      <img th:if="${a.photoFileName != null}" th:src="@{'/uploads/authors/' + ${a.photoFileName} }" alt="foto autore">
+
+      <div class="card-body">
+        <div class="title" th:text="${a.name + ' ' + a.surname}">Nome Cognome</div>
+        
+		<div class="bottoni">
+			<a class="details-btn" th:href="@{'/admin/editAuthor/' + ${a.id}}">Modifica</a>
+        	<a class="details-btn remove" th:href="@{'/admin/removeAuthor/' + ${a.id}}">Rimuovi</a>
+		</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <small>© 2025 SiwBooks — Progetto Universitario di Sistemi Informativi Web</small>
+</footer>
+
+</body>
+</html>
+

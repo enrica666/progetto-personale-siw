@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>SiwBooks - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/css/style.css" />
+
+</head>
+<link rel="preload" as="image" href="/images/sfondo.jpg">
+
+<body>
+
+  <header>
+    
+    <nav>
+		<h1>📚 SiwBooks</h1>
+		<div class="nav-buttons">
+			<a href="/">Home</a>
+			<a href="/books">Libri</a>
+      		<a href="/authors">Autori</a>
+		</div>
+      	
+      
+    </nav>
+      
+      <div th:if="${userDetails}" class="user-info">
+		  <span th:text="${userDetails.username}"></span>
+		  <a href="/logout">Logout</a>
+	  </div>
+	  <div th:unless="${userDetails}" class="user-info-login">
+		  <a href="/login">Login</a>
+	  </div>
+	
+  </header>
+
+  <section class="hero">
+	  <div class="hero-overlay"></div>
+	  <div class="hero-content">
+		  <h2>Benvenuto su SiwBooks</h2>
+		  <p>Scopri, leggi e recensisci migliaia di libri e autori da tutto il mondo.</p>
+		  <a href="/books" class="btn-primary">Sfoglia i libri</a>
+	  </div>
+    
+  	
+  </section>
+
+ <section class="books-section">
+  <h3>📖 Ultimi Libri Aggiunti</h3>
+  <!-- LIBRI -->
+   <!-- LIBRI -->
+  <div class="books-grid">
+    <div class="book-card" th:each="book : ${books}">
+      <img th:if="${book.imageFileNames != null and !book.imageFileNames.isEmpty()}"
+           th:src="@{'/uploads/' + ${book.imageFileNames[0]}}" alt="Copertina libro">
+
+      <div class="card-body">
+        <div class="title" th:text="${book.title}">Titolo</div>
+        <div class="author">
+  			<span>di </span>
+  			<span th:each="a, stat : ${book.authors}">
+    			<span th:text="${a.name + ' ' + a.surname}"></span>
+   				<span th:if="${!stat.last}">, </span>
+  			</span>
+		</div>
+
+        <a class="details-btn" th:href="@{/book/{id}(id=${book.id})}">Dettagli</a>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+  <footer>
+    © 2025 SiwBooks — Progetto Universitario di Sistemi Informativi Web
+  </footer>
+<script>
+  window.addEventListener("load", () => {
+    const heroSection = document.querySelector(".hero");
+    const bgImg = new Image();
+    bgImg.src = "/images/sfondo.jpg";
+    bgImg.onload = () => {
+      heroSection.classList.add("bg-loaded");
+    };
+  });
+</script>
+
+</body>
+</html>
+

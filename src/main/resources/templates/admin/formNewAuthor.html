@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Nuovo Autore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    
+    <nav>
+		<h1>📚 SiwBooks - Area admin</h1>
+		<div class="nav-buttons">
+			<a href="/">Home</a>
+			<a href="/books">Libri</a>
+      		<a href="/authors">Autori</a>
+      		<a href="/admin/editBooks">Modifica libri</a>
+      		<a href="/admin/editAuthors">Modifica autori</a>
+      		
+		</div>
+      	
+      
+    </nav>
+      
+      <div th:if="${userDetails}" class="user-info">
+		  <span th:text="${userDetails.username}"></span>
+		  <a href="/logout">Logout</a>
+	  </div>
+	  <div th:unless="${userDetails}" class="user-info-login">
+		  <a href="/login">Login</a>
+	  </div>
+	
+  </header>
+
+<!-- FORM SECTION -->
+<section class="form-section">
+  <h2>➕ Inserisci un nuovo autore</h2>
+
+  <form th:action="@{/author}" method="post" th:object="${author}" enctype="multipart/form-data" class="form-container">
+	
+	<div th:if="${#fields.hasGlobalErrors()}">
+		<p class="error" th:each="err:${#fields.globalErrors()}" th:text="${err}">...</p>
+	</div>
+	
+    <!-- NOME -->
+    <div class="form-group">
+      <label for="name">Nome</label>
+      <input type="text" id="name" th:field="*{name}" placeholder="Inserisci il nome">
+      <p class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Errore</p>
+    </div>
+
+    <!-- COGNOME -->
+    <div class="form-group">
+      <label for="surname">Cognome</label>
+      <input type="text" id="surname" th:field="*{surname}" placeholder="Inserisci il cognome">
+      <p class="error" th:if="${#fields.hasErrors('surname')}" th:errors="*{surname}">Errore</p>
+    </div>
+
+    <!-- DATA DI NASCITA -->
+    <div class="form-group">
+      <label for="birthDate">Data di nascita</label>
+      <input type="date" id="birthDate" th:field="*{birthDate}">
+      <p class="error" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}">Errore</p>
+    </div>
+    
+    <!-- DATA DI MORTE -->
+    <div class="form-group">
+      <label for="deathDate">Data di morte</label>
+      <input type="date" id="deathDate" th:field="*{deathDate}">
+      <p class="error" th:if="${#fields.hasErrors('deathDate')}" th:errors="*{deathDate}">Errore</p>
+    </div>
+
+    <!-- NAZIONALITÀ -->
+    <div class="form-group">
+      <label for="nationality">Nazionalità</label>
+      <input type="text" id="nationality" th:field="*{nationality}" placeholder="Es: Italiana">
+      <p class="error" th:if="${#fields.hasErrors('nationality')}" th:errors="*{nationality}">Errore</p>
+    </div>
+    
+    <!-- IMMAGINE DELL'AUTORE -->
+	<div class="form-group">
+  		<label for="photo">Foto dell'autore</label>
+  		<input type="file" id="photo" name="photo" accept="image/*">
+	</div>
+
+
+    <!-- SUBMIT -->
+    <button type="submit" class="btn-primary">Salva Autore</button>
+
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <small>© 2025 SiwBooks — Progetto Universitario di Sistemi Informativi Web</small>
+</footer>
+
+</body>
+</html>

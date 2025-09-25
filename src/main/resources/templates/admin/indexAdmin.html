@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>SiwBooks - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/css/style.css" />
+
+</head>
+<body>
+	
+ <header>
+    
+    <nav>
+		<h1>📚 SiwBooks - Area admin</h1>
+		<div class="nav-buttons">
+			<a href="/books">Libri</a>
+      		<a href="/authors">Autori</a>
+		</div>
+      	
+      
+    </nav>
+      
+      <div th:if="${userDetails}" class="user-info">
+		  <span th:text="${userDetails.username}"></span>
+		  <a href="/logout">Logout</a>
+	  </div>
+	  <div th:unless="${userDetails}" class="user-info-login">
+		  <a href="/login">Login</a>
+	  </div>
+	
+  </header>
+
+<main class="admin">
+	
+	
+	<section class="hero-admin">	
+		<h2 class="admin-title">⚙️ Pannello di Controllo Amministratore</h2>
+		<p>Da qui puoi gestire il catalogo libri, gli autori e moderare le recensioni degli utenti.</p>
+  	</section>
+
+  <div class="admin-operazioni">
+
+    <section class="admin-section admin-books">
+      <h3>📖 Gestione Libri</h3>
+      <ul>
+        <li><a href="/admin/formNewBook" class="btn-admin">➕ Aggiungi Libro</a></li>
+        <li><a href="/admin/editBooks" class="btn-admin">✏️ Modifica o Elimina Libri</a></li>
+      </ul>
+    </section>
+
+    <section class="admin-section admin-authors">
+      <h3>👨‍💼 Gestione Autori</h3>
+      <ul>
+        <li><a href="/admin/formNewAuthor" class="btn-admin">➕ Aggiungi Autore</a></li>
+        <li><a href="/admin/editAuthors" class="btn-admin">✏️ Modifica o Elimina Autori</a></li>
+      </ul>
+    </section>
+
+    <section class="admin-section admin-reviews">
+      <h3>📝 Gestione Recensioni</h3>
+      <ul>
+        <li><a href="" class="btn-admin">🗑️ Elimina Recensioni</a></li>
+      </ul>
+    </section>
+   </div>
+	
+	
+</main>
+  
+
+
+  <footer>
+    © 2025 SiwBooks — Progetto Universitario di Sistemi Informativi Web
+  </footer>
+
+</body>
+</html>

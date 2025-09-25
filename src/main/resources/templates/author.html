@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="'Autore - ' + ${author.name} + ' ' + ${author.surname}">Dettagli Autore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="con-sfondo">
+
+<!-- HEADER -->
+ <header>
+   <nav>
+		<h1>📚 SiwBooks</h1>
+		<div class="nav-buttons">
+			<a href="/">Home</a>
+			<a href="/books">Libri</a>
+      		<a href="/authors">Autori</a>
+		</div>
+   </nav>
+      
+   	<div th:if="${userDetails}" class="user-info">
+		<span th:text="${userDetails.username}"></span>
+	 	<a href="/logout">Logout</a>
+	</div>
+	
+	<div th:unless="${userDetails}" class="user-info-login">
+		  <a href="/login">Login</a>
+	</div>
+ </header>
+
+<!-- DETTAGLI AUTORE -->
+<section class="author-detail-wrapper">
+  <div class="author-detail-card">
+
+    <!-- SINISTRA: Foto -->
+    <div class="author-detail-image" th:if="${author.photoFileName != null}">
+      <img th:src="@{'/uploads/authors/' + ${author.photoFileName}}" alt="Foto Autore">
+    </div>
+
+    <!-- DESTRA: Informazioni -->
+    <div class="author-detail-text">
+      <h2 th:text="${author.name + ' ' + author.surname}">Nome Cognome</h2>
+      <p><strong>Nazionalità:</strong> <span th:text="${author.nationality}">Italiana</span></p>
+      <p><strong>Data di nascita:</strong> <span th:text="${author.birthDate}">01/01/1900</span></p>
+      <p th:if="${author.deathDate != null}">
+        <strong>Data di morte:</strong> <span th:text="${author.deathDate}">01/01/2000</span>
+      </p>
+    </div>
+
+  </div>
+
+  <div class="author-detail-back">
+    <a href="/authors" class="btn-primary">← Torna agli autori</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <small>© 2025 SiwBooks — Progetto Universitario di Sistemi Informativi Web</small>
+</footer>
+
+</bodyclass="con-sfondo">
+</html>
